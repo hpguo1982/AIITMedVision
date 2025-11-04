@@ -1,0 +1,34 @@
+eval_AIITHD95: &hd95
+  class: AIITHD95
+  num_classes: 4
+  name: "HD95"
+  ignore_index: 0
+
+eval_AIITAsd: &asd
+  class: AIITAsd
+  num_classes: 4
+  name: "Asd"
+  ignore_index: 0
+
+eval_AIITGeneralMetrics: &general_metrics
+  class: AIITGeneralMetrics
+  num_classes: 4
+  name: "GeneralMetrics"
+  ignore_index: 0
+
+evals: [*asd, *hd95, *general_metrics]
+
+# -------- 测试设置 --------
+testing:
+  save_dir: "./outs"
+  save_result_file: "model_acdc"
+  save_img_dir: "model_acdc"
+  checkpoint: "/home/hpguo/AIITMedVision/checkpoints/model_acdc_epoch_200.pth"
+  cuda: 0
+
+# -------- 日志 --------
+logger:
+  class: AIITLogger
+  name: "MyLogger"
+  log_dir: "logs"
+

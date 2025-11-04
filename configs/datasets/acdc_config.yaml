@@ -1,0 +1,76 @@
+base_dir: &dir
+  "/home/hpguo/datasets/acdc/ACDC/"
+
+compose_transforms:  &base_transforms
+  - class: AIIT2Tensor
+  - class: AIITNormalize
+    mean: [0.5]
+    std: [0.5]
+
+train_dataset: &train_data
+  class: AIITACDCDataset
+  base_dir: *dir
+  split: "train"
+  norm_x_transform:
+    class: AIITCompose
+    transforms: *base_transforms
+#  norm_y_transform:
+#    class: AIITCompose
+#    transforms:
+#      - class: AIIT2Tensor
+
+train_dataloader:
+  class: AIITDataLoader
+  dataset: *train_data
+  batch_size: 32
+  shuffle: True
+  num_workers: 4
+  pin_memory: True
+  persistent_workers: True
+
+#valid_dataset: &valid_data
+#  class: AIITACDCDataset
+#  base_dir: "/home/hpguo/datasets/acdc/ACDC/"
+#  split: "valid"
+#  norm_x_transform:
+#    class: AIITCompose
+#    transforms: *base_transforms
+
+#valid_dataloader:
+#  class: AIITDataLoader
+#  dataset: *valid_data
+#  batch_size: 1
+#  shuffle: False
+#  num_workers: 1
+#  pin_memory: True
+#  persistent_workers: True
+
+test_dataset: &test_data
+  class: AIITACDCDataset
+  base_dir: "/home/hpguo/datasets/acdc/ACDC/"
+  split: "test"
+  norm_x_transform:
+    class: AIITCompose
+    transforms: *base_transforms
+
+valid_dataloader:
+  class: AIITDataLoader
+  dataset: *test_data
+  batch_size: 1
+  shuffle: False
+  num_workers: 1
+  pin_memory: True
+  persistent_workers: True
+
+test_dataloader:
+  class: AIITDataLoader
+  dataset: *test_data
+  batch_size: 1
+  shuffle: False
+  num_workers: 1
+  pin_memory: True
+  persistent_workers: True
+
+
+
+

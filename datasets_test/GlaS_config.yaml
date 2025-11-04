@@ -1,0 +1,56 @@
+base_dir: &dir
+  "/home/hpguo/datasets/GlaS/"
+
+AIITGLASDataset(Dataset, AIITModel):
+    def __init__(self, base_dir, output_size, train=True):
+
+train_dataset: &train_data
+  class: AIITGLASDataset
+  base_dir: *dir
+  output_size: [224, 224]
+  train: True
+
+train_dataloader:
+  class: AIITDataLoader
+  dataset: *train_data
+  batch_size: 4
+  shuffle: True
+  num_workers: 2
+  pin_memory: True
+  persistent_workers: True
+
+
+valid_dataset: &valid_data
+  class: AIITGLASDataset
+  base_dir: *dir
+  output_size: [224, 224]
+  train: False
+
+valid_dataloader:
+  class: AIITDataLoader
+  dataset: *valid_data
+  batch_size: 1
+  shuffle: True
+  num_workers: 1
+  pin_memory: True
+  persistent_workers: True
+
+#无test data，test数据集设置为valid_dataset
+test_dataset: &test_data
+  class: AIITGLASDataset
+  base_dir: *dir
+  output_size: [224, 224]
+  train: False
+
+
+test_dataloader:
+  class: AIITDataLoader
+  dataset: *test_data
+  batch_size: 1
+  shuffle: True
+  num_workers: 1
+  pin_memory: True
+  persistent_workers: True
+
+
+

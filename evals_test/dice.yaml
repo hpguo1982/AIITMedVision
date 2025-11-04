@@ -1,0 +1,7 @@
+
+
+evals:
+  class: AIITMacroDice
+  num_classes: 4
+  name: "AIITMacroDice"
+  ignore_index: 0

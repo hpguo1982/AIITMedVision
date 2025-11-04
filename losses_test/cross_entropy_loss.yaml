@@ -1,0 +1,6 @@
+
+cross_entropy_loss:
+  class: AIITCrossEntropyLoss
+  num_classes: 7
+  loss_weight: 1.0
+  cls_weight: null

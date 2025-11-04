@@ -1,0 +1,39 @@
+mamba: &mamba_var
+  class: AIITMamba
+  ckpt: "/home/hpguo/AIITMedVision/checkpoints/vssm1_tiny_0230s_ckpt_epoch_264.pth"
+  version: "tiny_0230s"
+  in_channels: 3
+
+resnet: &resnet_var
+  class: AIITResnet
+  name: "resnet34"
+  pretrained: True
+
+hcs: &backbone
+  class: AIITHcs
+  mamba:
+    *mamba_var
+  resnet:
+    *resnet_var
+  mamba_dims: [96, 192, 384, 768]
+  res_dims: [64, 128, 256, 512]
+
+encoder: &encoder_var
+  class: AIITHcdaaEncoder
+  backbone:
+    *backbone
+  img_size: [224, 224]
+  in_dims: [96, 192, 384, 768]
+  #class_type: "multiclass"
+
+decoder: &decoder_var
+  class: AIITHcdaaDecoder
+  num_classes: 1
+  in_dims: [768, 384, 192, 96]
+  depths: [2, 2, 2, 2]
+  drop_path_rate: 0.2
+
+model:
+  class: AIITHcdaaNet
+  encoder: *encoder_var
+  decoder: *decoder_var

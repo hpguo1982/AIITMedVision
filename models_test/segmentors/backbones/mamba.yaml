@@ -1,0 +1,5 @@
+mamba:
+  class: AIITMamba
+  ckpt: null
+  version: "tiny_0230s"
+  in_channels: 3

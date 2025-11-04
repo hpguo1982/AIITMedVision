@@ -1,0 +1,7 @@
+
+
+evals:
+  class: AIITGlobalJc
+  num_classes: 1
+  name: "global JC"
+  ignore_index: 0

@@ -1,0 +1,13 @@
+train_config:
+  data_configs: "./configs/datasets/isic18_config.yaml"
+  model_config: "./configs/models/segmentors/hcdaa_net_4_isic18.yaml"
+  schedule_config: "./configs/schedules/hcdaa_net_schedules_isic18.yaml"
+  loss_config: "./configs/losses/hcdaa_net_4_isic.yaml"
+  eval_config: "./configs/evals/isic.yaml"
+
+test_config:
+  data_config: "./configs/datasets/isic18_config.yaml"
+  model_config: "./configs/models/segmentors/hcdaa_net_4_isic18.yaml"
+  eval_checkpoint_config: "./checkpoints/....yaml"
+
+

@@ -1,0 +1,24 @@
+
+cross_entropy_loss: &entropy
+  class: AIITCrossEntropyLoss
+  num_classes: 9
+  loss_weight: 0.4
+  cls_weight: null
+
+dice_loss: &dice
+  class: AIITDiceLoss
+  num_classes: 9
+  loss_weight: 0.6
+  cls_weight: null
+
+#losses: [*entropy, *dice]
+#losses: [*entropy, *dice]
+
+dice_ce_loss: &dice_ce
+  class: AIITDiceCELoss
+  ce_weight: 0.4
+  dc_weight: 0.6
+  softmax: True
+
+#losses: [*entropy, *dice]
+losses: [*dice_ce]

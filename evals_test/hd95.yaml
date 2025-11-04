@@ -1,0 +1,7 @@
+
+
+evals:
+  class: AIITHD95
+  num_classes: 1
+  name: "hd95"
+  ignore_index: 0

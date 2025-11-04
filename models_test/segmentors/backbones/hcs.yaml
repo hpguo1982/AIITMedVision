@@ -1,0 +1,19 @@
+mamba: &mamba_var
+  class: AIITMamba
+  ckpt: null
+  version: "tiny_0230s"
+  in_channels: 3
+
+resnet: &resnet_var
+  class: AIITResnet
+  name: "resnet34"
+  pretrained: True
+
+hcs:
+  class: AIITHcs
+  mamba:
+    *mamba_var
+  resnet:
+    *resnet_var
+  mamba_dims: [96, 192, 384, 768]
+  res_dims: [64, 128, 256, 512]

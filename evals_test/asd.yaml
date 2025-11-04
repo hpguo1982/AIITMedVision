@@ -1,0 +1,7 @@
+
+
+evals:
+  class: AIITAsd
+  num_classes: 4
+  name: "AIITAsd"
+  ignore_index: 0

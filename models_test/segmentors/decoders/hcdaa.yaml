@@ -1,0 +1,9 @@
+
+
+decoder:
+  class: AIITHcdaaDecoder
+  num_classes: 1
+  in_dims: [768, 384, 192, 96]
+  depths: [2, 2, 2, 2]
+  drop_path_rate: 0.2
+  mambaVision_type: "mamba_vision_S"

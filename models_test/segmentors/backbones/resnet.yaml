@@ -1,0 +1,5 @@
+
+model:
+  class: AIITResnet
+  name: "resnet34"
+  pretrained: True

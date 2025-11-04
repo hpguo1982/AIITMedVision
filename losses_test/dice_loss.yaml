@@ -1,0 +1,7 @@
+
+dice_loss:
+  class: AIITDiceLoss
+  num_classes: 7
+  loss_weight: 1.0
+  cls_weight: null
+  softmax: True
